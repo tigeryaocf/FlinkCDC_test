@@ -1,0 +1,65 @@
+Flink 测试
+
+我要创建Flink的动态处理数据的CDC程序
+
+1. 先编写docker compose文件
+创建Mysql 8 
+端口3307/3307
+可远程登录，设置帐号密码 root/abc123
+创建空数据库: testCDC
+
+创表的IP , 连接串
+数据库一的CDC
+建立主外键
+t1: customer ( cust_id, cust_name , cust_addr, cust_budget  )  
+t2  client   ( clt_id, clt_name , clt_addr, clt_budget  )  
+t3. orders  (ord_id, ord_description, ord_amount, ord_cust_id, ord_clt_id, order_date, order_status)  
+
+2. 建立建立单节点的Kafka 2.8, 关联 侦听CDC， how to do？ 
+创建topic  -ods 3 - :dwd 1
+log_topic: oper, date, description,  
+
+2.1 flink 环境
+
+Flink CDC数据摄入任务
+
+
+Flink SQL 
+---------------------------
+CUD  create / insert / delete    
+建立
+ODS   - 1:1 
+DWD, 大宽表  cust_clt_order(  ord_id, ord_description, ord_amount, ord_cust_id, cust_name , cust_addr, cust_budget,  ord_clt_id,   clt_name , clt_addr, clt_budget , order_date, order_status )
+
+CDC:   debezium / kafka connector / Flink connect 
+
+Flink Stream 
+----------------------
+
+3. 建立PostgreSQL DB v.15
+端口:5432/5432
+设置帐号密码:postgres/abc123
+database: testCDC
+
+
+保存大宽表PG DB
+
+4. java 程序写数据库压力测试
+
+5.  java 程序 写日志应用  OpenTelemetry 使用
+
+
+
+
+
+6. 创建  InfluxDB log  
+保存数据
+
+
+7. Grafana 与 Prometheus 
+
+8. 创建 indicator , 
+
+ 
+9.Flink UI: 
+ 
